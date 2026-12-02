@@ -19,7 +19,7 @@ YetiForce is an advanced system that offers more features and capabilities than 
 
 ### 📦 Download the stable version from the YetiForce server
 
-[Download the stable version from the YetiForce server](https://api.yetiforce.eu/download/crm/doc/7.1.2-complete) – recommended, direct link to the latest _complete_ version.
+[Download the stable version from the YetiForce server](https://api.yetiforce.eu/download/crm/doc/7.2.0-complete) – recommended, direct link to the latest _complete_ version.
 
 ### 🛠️ Installation via Softaculous
 

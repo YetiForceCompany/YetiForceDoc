@@ -1,0 +1,103 @@
+```
+# YetiForce Change Log
+
+## 7.2.0 2026-12-02
+
+- Fix: Verification of workflow conditions for a reference field (multi-module).
+- Fix: [KSeF] Add missing zero tax rates to the KSeF summary.
+- Fix: [KSeF] Cost invoices – adjustment of the net amount from an imported invoice (special cases).
+- Fix: [Sec] Update dependencies (composer: phpseclib, guzzlehttp, phpoffice, yii2, twig, etc.).
+- Fix: [Mailer] SMTP OAuth refresh token expiration (AADSTS700082).
+- Fix: Prevent error when saving immediately after changes in the advanced block.
+- Fix: [KSeF] Expand logging and correct KSeF organization handling for rapid invoice submissions.
+- Fix: [KSeF] Reduced retry delay for KSeF requests after temporary API unavailability.
+- Fix: Handle inactive fields correctly in both source and target mapping modules.
+- Fix: The configuration link is broken in System Warnings email (GitHub #240).
+- Fix: System warning regarding suspended email accounts.
+- Fix: [Mail scanner] Skip emails with excessively long sender addresses (GitHub #197).
+- Fix: Normalize email addresses in workflow email tasks to prevent duplicates.
+- Fix: [Sec] Replace archived jQuery-File-Upload dependency with a maintained alternative.
+- Fix: Prevent repeated file deletion attempts during ZIP updates (GitHub #247).
+- Fix: Improved error handling during system updates via CLI.
+- Fix: Stop status inheritance for duplicated calendar entries and adjust related permissions (GitHub #222).
+- Fix: Filters only users and groups available in the record list (config/Performance.php → $SEARCH_SHOW_OWNER_ONLY_IN_LIST).
+- Fix: Improved autocomplete for date fields.
+- Fix: [Mail scanner] Improved error handling and logging.
+- Fix: Imagick instance issues in the image handling function.
+- Fix: Resolve sorting issue when the sort field is not in the record list and belongs to another table.
+- Fix: [Sec] Upgrade Roundcube Webmail dependency to version 1.7.7 (0.5.5). This library needs to be updated manually in the admin panel.
+- Fix: [Sec] Prevent SQL injection through CustomView field comparisons (CVE-2026-140876).
+- Fix: [KSeF] Added invoice type validation for corrective invoices.
+- Fix: Restore Roundcube autocomplete address suggestions (GitHub #114).
+- Fix: [Sec] Prevent users with only Merge permission from soft-deleting records (CVE-2026-140877).
+- Fix: Resolve sorting issues in the CustomView configuration when duplicate column labels are used.
+- Fix: Improved large backup file downloads with limited memory.
+- Fix: Workflow condition types were incorrectly assigned for duplicate fields when re-edited (GitHub #207).
+- Fix: [Sec] Update dependency ECharts to version 6.1.0.
+- Fix: [Sec] Update dependencies (yarn)
+- Fix: PHP type mismatch when duplicating records with attachments.
+- Fix: Improved mail scanner resilience to temporary communication interruptions.
+- Fix: Improved PDF printouts preview widget handling of missing or restricted templates.
+- Fix: [API] Replace multipart/form-data parser dependency (notihnio/php-multipart-form-data-parser → kekos/multipart-form-data-parser).
+- Fix: Upgrade guzzlehttp/guzzle dependency to version 8 (guzzlehttp/psr7 3, guzzlehttp/promises 3, yetiforce/yetiforcepdf 0.2.0).
+- Fix: [RecordCollectors] Prevent fatal error when the remote service is unreachable (no HTTP response).
+- Fix: [RecordCollectors] GUS (REGON) client fatal error on PHP 8.5 (`SoapClient::__doRequest()` signature).
+- Fix: Improved username search and username history checks, which could previously fail when using different letter cases.
+- Fix: Corrected mailing address mapping for USA EDGAR, the country code for Northern Ireland in VATify.eu, and removed duplicate mapping entries in GUS and ORB Intelligence.
+- Fix: [DAV] Fixed calendar synchronization, which could fail when looking up an event by its identifier.
+- Fix: [Magento] Fixed an error in field mapping during data synchronization.
+- Fix: Lead conversion rollback, which could previously fail due to an internal error.
+- Fix: [Mail] Resolved an issue related to email account configuration that could affect how accounts work.
+- Fix: [Calendar] Editing, deleting and moving recurring events to the recycle bin.
+- Fix: Default tax/discount mode and default tax rate in the edit view.
+- Fix: Made minor technical improvements to prevent unexpected behavior and make the application easier to maintain and develop.
+- Fix: Comments are now available after exporting and importing a custom module.
+- Fix: Fixed record import issues in the Calendar module for CSV and XML files.
+- Fix: Changing the project of a milestone no longer moves tasks assigned to other milestones.
+- Fix: [Sec] Strengthened permission checks when working on multiple records (CVE-2026-140878).
+- Fix: [Sec] Improved permission checks for mass actions on related list records (CVE-2026-140875).
+- Fix: [Sec] Improved field validation in attachment handling (CVE-2026-140870).
+- Fix: [Sec] Improved file type handling for document uploads, previews and downloads (CVE-2026-140871).
+- Fix: [Sec] Improved escaping of selected column data in the report template editor (CVE-2026-140872).
+- Fix: [Sec] Improved field permission checks in the API record list, record header fields and product bundles (CVE-2026-140873).
+- Fix: [Sec] Improved module name validation in the report template preview (CVE-2026-140874).
+- Fix: [Sec] Improved access verification for running CRON over HTTP.
+- Fix: [ConfReport] The `Server` header is reported only when it discloses version, OS or module details.
+- Fix: KSeF correcting invoice mapping and settlement calculation.
+- Fix: Resolved incorrect related field order in QueryGenerator.
+- Fix: Advanced block entries no longer trigger subproduct lookup errors.
+- Fix: [Sec] Incorrect authorization in record state changes (CVE-2026-140879).
+
+- Enh: [KSeF] Added XML validation for all invoice types before KSeF submission.
+- Enh: [Administration] Preserves the record list settings after saving a record.
+- Enh: Added support for mapping reference fields in advanced block row autofill (dev).
+- Enh: Added a global option to include inactive users in quick filters for Owner/Shared Owner fields (System tools/System – Configuration).
+- Enh: Add changeValue handler support for fields in the advanced block.
+- Enh: Disable ANSI color escape codes in CLI when NO_COLOR is set.
+- Enh: Added text positioning for advanced block fields (preview only, initial implementation).
+- Enh: Added support for hiding/showing advanced block fields in `EditViewChangeValue` events.
+- Enh: Confirmation before changing the tax or discount mode overwrites existing item values.
+- Enh: Enable customization of confirm dialog button text for custom events.
+- Enh: Added Currency as a system field available for modules.
+- Enh: Added advanced block fields to the Workflow Webhook task.
+- Enh: Added archived and trashed record indicators to relational fields.
+- Enh: Added a system warning when leftover installation files are detected.
+- Enh: Added safeguards to prevent issues if installation files are left behind.
+- Enh: Strengthened installation flow to avoid conflicts from multiple runs.
+- Enh: Improved CLI installation cleanup and disabled selected CLI actions.
+- Enh: Support for PHP 8.5.
+- Enh: [Mapping] Added support for mapping fields from related modules (via reference fields of the source module).
+
+- Chg: Updated the validation message for invalid URL fields.
+- Chg: MongoDB PHP extension min version raised up to 1.20.1 (Not required if you are not using a MongoDB database)
+- Chg: Updated dependent libraries [composer] for PHP 8.5 support (`illuminate/*` 10 → 12, `nesbot/carbon` 2 → 3, `symfony/translation` 6.4 → 7.4, `yetiforce/yii2` 2.0.55, `yiisoft/yii2-mongodb` 3.0.5, etc.).
+- Chg: CSV export (`ExportToCsv`) no longer uses the backslash escape character (`fputcsv()` with an empty `$escape`, RFC 4180).
+- Chg: `App\Db::createTable()` creates MySQL/MariaDB tables with the `utf8mb4` character set (was `utf8`).
+- Chg: Outgoing HTTPS connections (integrations, webhooks) require TLS 1.2 or newer, and HTTP Basic credentials are no longer sent after a redirect to another host or scheme (e.g. http → https).
+
+- Rem: Removed deprecated `vtlib/Deprecated::checkFileAccessForDeletion()` function.
+- Rem: [Sec] Removed x-condition header from AccessActivityHistory endpoint (Api) (CVE-2026-140869).
+- Rem: Drop support for PHP 8.1.
+- Rem: Unused code: `Settings_Vtiger_TaxAjax_Action` with `Tax.js`, `Vtiger_Basic_Filter`, the ModComments `DetailViewBlockCommentWidget` widget.
+- Rem: Unused mass quick create functionality.
+```

@@ -1,7 +1,7 @@
 ```ini
-; Start a new pool named 'www'.
-; the variable $pool can be used in any directive and will be replaced by the
-; pool name ('www' here)
+[global]
+log_level = warning
+
 [yfprod]
 
 ; Per pool prefix
@@ -255,7 +255,7 @@ pm.max_spare_servers = 3
 ;       anything, but it may not be a good idea to use the .php extension or it
 ;       may conflict with a real PHP file.
 ; Default Value: not set
-;pm.status_path = /status
+pm.status_path = /fpm_status
 
 ; The address on which to accept FastCGI status request. This creates a new
 ; invisible pool that can handle requests independently. This is useful
@@ -283,12 +283,12 @@ pm.max_spare_servers = 3
 ;       anything, but it may not be a good idea to use the .php extension or it
 ;       may conflict with a real PHP file.
 ; Default Value: not set
-;ping.path = /ping
+ping.path = /fpm_ping
 
 ; This directive may be used to customize the response of a ping request. The
 ; response is formatted as text/plain with a 200 response code.
 ; Default Value: pong
-;ping.response = pong
+ping.response = pong
 
 ; The access log file
 ; Default: not set
@@ -489,13 +489,13 @@ pm.max_spare_servers = 3
 ;php_admin_flag[log_errors] = on
 ;php_admin_value[memory_limit] = 32M
 
-
-;####
+;################################################################
 ;# Best FastCGI Process Manager configuration for YetiForceCRM
-;####
+;################################################################
 
-php_admin_value[error_log] = /var/log/php/fpm_yfprod_error.log
-php_admin_value[open_basedir] = /home/yfprod/:/tmp/:/var/tmp/:/etc/nginx/ssl/:/etc/ssl/:/backup/yfprod/:/usr/bin/gpg:/usr/bin/gpg-agent:/usr/bin/gpgconf
+php_admin_value[error_log] = /var/log/php-$pool.log
+php_admin_value[open_basedir] = /tmp/:/var/tmp/:/etc/ssl/:/etc/nginx/ssl/:/usr/bin/gpg:/usr/bin/gpg-agent:/usr/bin/gpgconf:/home/$pool/:/backup/$pool/:/storage/$pool/
+
 clear_env = no
 request_terminate_timeout = 600
 pm.process_idle_timeout = 600s;
@@ -505,6 +505,8 @@ catch_workers_output = yes
 ;####
 ;# Debug slow request
 ;####
-;slowlog = /var/log/php7.2-fpm_$pool_slow.log
+;slowlog = /var/log/fpm_$pool_slow.log
 ;request_slowlog_timeout = 1s
+
+;################################################################
 ```
