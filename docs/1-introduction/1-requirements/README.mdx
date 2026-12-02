@@ -23,7 +23,7 @@ preview: requirements.jpg
 
 YetiForce stawia pewne wymagania serwerom WWW - dostosowanie serwera jest kluczowe dla prawidłowej instalacji, jak również stabilnej pracy systemu. Nieprawidłowa konfiguracja serwera jest najczęstszą przyczyną problemów pojawiających się w YetiForce. Większość profesjonalnych serwerów WWW spełnia wymagania jakie podajemy poniżej. Jeżeli jednak zdarzy się, że Twój serwer nie spełnia wszystkich wymagań, poproś swojego administratora, aby poprawił konfigurację i podaj mu link do tego artykułu. Jeżeli Twój administrator nie chce zmienić konfiguracji, to czas najwyższy przejść na inny serwer, ponieważ to serwer powinien dostosować się do Ciebie, a nie Ty do serwera.
 
-Podczas instalacji system weryfikuje aktualną konfigurację serwera i pokazuje elementy, które są niepoprawne i należy im zmienić parametr. Należy pamiętać, że przedstawiane wymagania poniżej nie są idealne dla każdego, a więc w przypadku bardziej wymagających klientów wymagania te powinny zostać zweryfikowane i zoptymalizowane.
+Podczas instalacji system weryfikuje aktualną konfigurację serwera i wskazuje parametry, które należy poprawić. Należy pamiętać, że przedstawiane wymagania poniżej nie są idealne dla każdego, a więc w przypadku bardziej wymagających klientów wymagania te powinny zostać zweryfikowane i zoptymalizowane.
 
 :::tip
 
@@ -41,7 +41,7 @@ import DocCardList from '@theme/DocCardList';
 
 ## Oprogramowanie bazowe dla serwera (LAMP/LEMP)
 
-- **System operacyjny - Debian, Ubuntu, RedHat, Mint** - działa na większości dystrybucji linuksowych. Nie zalecamy systemu operacyjnego MS Windows, jak również MS Windows Server. Pomimo, że nasz system dobrze sobie radzi na serwerach Windows, to nie są one optymalne pod kątem działania aplikacji WWW.
+- **System operacyjny - Debian, Ubuntu, RedHat, Mint** - działa na większości dystrybucji linuksowych. Nie zalecamy systemu operacyjnego MS Windows, jak również MS Windows Server. Pomimo że nasz system dobrze sobie radzi na serwerach Windows, to nie są one optymalne pod kątem działania aplikacji WWW.
 
   :::warning
 
@@ -50,8 +50,9 @@ import DocCardList from '@theme/DocCardList';
   :::
 
 - **Serwer WWW**
-  - **Nginx `1.30` (rekomendowany)** - poprawnie działa również na wcześniejszych wersjach, jednakże zalecamy najnowsze stabilne wersje oprogramowania np. z gałęzi `Stable version`. Możesz również używać oprogramowania alternatywnego, ale kompatybilnego z tym oprogramowaniem.
-  - **Apache `2.4`** - działa również na wcześniejszych wersjach, jednakże zalecamy najnowsze stabilne (LTS) wersje oprogramowania. Możesz również używać oprogramowania alternatywnego, ale kompatybilnego z tym oprogramowaniem.
+
+  - **Nginx `1.30` (rekomendowany)** - poprawnie działa również na wcześniejszych wersjach, jednakże zalecamy najnowsze wersje z gałęzi stabilnej (_stable_). Możesz również używać oprogramowania alternatywnego, ale kompatybilnego z tym oprogramowaniem.
+  - **Apache `2.4`** - działa również na wcześniejszych wersjach, jednakże zalecamy najnowsze stabilne wersje oprogramowania. Możesz również używać oprogramowania alternatywnego, ale kompatybilnego z tym oprogramowaniem.
 
     :::warning
 
@@ -60,17 +61,18 @@ import DocCardList from '@theme/DocCardList';
     :::
 
 - **Baza danych**
-  - **MariaDB `11.8` (rekomendowany)** - zalecamy najnowsze stabilne (LTS series) wersje oprogramowania. Nie zalecamy wersji starszych niż wersja `10.1`.
-  - **MySQL `8.0.13`** - lub nowsza wersji. Zalecamy użycie najnowszej stabilnej wersji oprogramowania.
 
-- **PHP `8.2, 8.3, 8.4, 8.5`** Zalecamy używanie najnowszych stabilnych wersji oprogramowania `8.3.x`.
+  - **MariaDB `11.8` (rekomendowany)** - zalecamy najnowsze stabilne wersje z serii LTS (o długim okresie wsparcia). Nie zalecamy wersji starszych niż `10.11`.
+  - **MySQL `8.0.13`** - lub nowsza wersja. Zalecamy użycie najnowszej wersji z serii LTS.
+
+- **PHP `8.2, 8.3, 8.4, 8.5`** - zalecamy używanie najnowszych stabilnych wersji oprogramowania `8.4.x`.
 
 ## Wymagania dla silnika baz danych (MariaDB/MySQL)
 
 Pliki konfiguracyjne np. `/etc/my.cnf`, `/etc/mysql/my.cnf`, `/etc/mysql/conf.d/`, `my.ini`
 
-- `SQL_MODE` nie powinno zawierać `STRICT_TRANS_TABLE` i `ONLY_FULL_GROUP_BY`
-- `ENGINE = InnoDB` powinno być dostępne i domyślnie włączone. (wyłącz --skip-innodb)
+- `SQL_MODE` nie powinno zawierać `STRICT_TRANS_TABLES` i `ONLY_FULL_GROUP_BY`
+- `ENGINE = InnoDB` powinno być dostępne i domyślnie włączone (opcja `--skip-innodb` nie może być ustawiona).
 
 :::warning
 
@@ -86,7 +88,7 @@ import DB_MYSQL_REQUIREMENTS from '/static/files/db_mysql_requirements.mdx';
 
 ## Wymagania dla PHP
 
-Pliki konfiguracyjne np. `/etc/php/8.1/fpm/php.ini`, `/etc/php/8.1/cli/php.ini`
+Pliki konfiguracyjne np. `/etc/php/8.4/fpm/php.ini`, `/etc/php/8.4/cli/php.ini`
 
 import PHP_PROD_REQUIREMENTS from '/static/files/php_prod_requirements.mdx';
 import PHP_DEV_REQUIREMENTS from '/static/files/php_dev_requirements.mdx';
@@ -193,7 +195,7 @@ Zalecamy następującą konfigurację:
 - pliki `644` (rw-r--r--)
 - foldery `755` (rwxr-xr-x)
 
-Konfiguracja powinna umożliwiać serwerowi WWW na pełne uprawnienia do plików, bez konieczności zmiany uprawnień na plikach i folderach. Należy pamiętać, że sama aplikacja podczas pracy wykonuje różne operacje takie jak odczyt, zapis, jak również tworzenie i usuwanie plików. Jeżeli nie wiesz jak prawidłowo skonfigurować uprawnienia, poproś o to swojego administratora, wysyłając mu link do tego artykułu.
+Konfiguracja powinna zapewniać serwerowi WWW pełne uprawnienia do plików, bez konieczności zmiany uprawnień na plikach i folderach. Należy pamiętać, że sama aplikacja podczas pracy wykonuje różne operacje takie jak odczyt, zapis, jak również tworzenie i usuwanie plików. Jeżeli nie wiesz jak prawidłowo skonfigurować uprawnienia, poproś o to swojego administratora, wysyłając mu link do tego artykułu.
 
 - Configuration directory `config/`
 - Application data directory `app_data/`
@@ -252,18 +254,17 @@ sudo setsebool -P httpd_can_network_connect on
 
 ### Wspierane przeglądarki
 
-Użytkownik powinien mieć zawsze najnowszą wersję przeglądarki, ponieważ tylko najnowsze wersje wspierają najnowsze technologie webowe. Poniżej umieściliśmy przeglądarki w kolejności w jakiej użytkownik powinien dokonywać wyboru. Oznacza to, że np. przeglądarka Safari jest gorszą przeglądarką dla aplikacji YetiForce niż jest Google Chrome.
+Użytkownik powinien mieć zawsze najnowszą wersję przeglądarki, ponieważ tylko najnowsze wersje wspierają najnowsze technologie webowe. Poniżej umieściliśmy przeglądarki w kolejności w jakiej użytkownik powinien dokonywać wyboru. Oznacza to, że np. przeglądarka Safari sprawdza się w YetiForce gorzej niż Google Chrome.
 
 1. Google Chrome, Microsoft Edge
-2. Firefox,
+2. Firefox
 3. Opera, Brave, Vivaldi
 4. Apple Safari
-5. Internet Explorer
-6. Inne
+5. Inne
 
 ## Dodatkowa konfiguracja z użyciem .htaccess
 
-Część serwerów umożliwia zmianę konfiguracji za pomocą pliku `.htaccess`, poniżej pokazujemy kilka przykładów. Poniżej przedstawiamy kilka przykładów.
+Część serwerów umożliwia zmianę konfiguracji za pomocą pliku `.htaccess`. Poniżej przedstawiamy kilka przykładów.
 
 #### Apache module
 
@@ -274,7 +275,7 @@ Poniższa konfiguracja działa tylko jak ustawiono w konfiguracji Apache np. `ht
 :::
 
 ```apacheconf
-<IfModule mod_php5.c>
+<IfModule mod_php.c>
     php_flag    log_errors              On
     php_flag    display_errors          Off
     php_value   error_log               cache/logs/phpError.log
@@ -303,9 +304,9 @@ Poniższa konfiguracja działa tylko jak ustawiono w konfiguracji Apache np. `ht
 
 ## Dodatkowa konfiguracja z użyciem user.ini
 
-Istnieje możliwość szybkiej zmiany konfiguracji PHP przez utworzenie pliku user.ini w głównym katalog `$_SERVER['DOCUMENT_ROOT']`, obecnie obsługuje CGI/FastCGI. Należy jednak zachować ostrożność, ponieważ nie wszystkie parametry mogą być skonfigurowane w ten sposób (https://www.php.net/manual/en/configuration.changes.modes.php).
+Istnieje możliwość szybkiej zmiany konfiguracji PHP przez utworzenie pliku `.user.ini` w głównym katalogu `$_SERVER['DOCUMENT_ROOT']`, obecnie obsługuje CGI/FastCGI. Należy jednak zachować ostrożność, ponieważ nie wszystkie parametry mogą być skonfigurowane w ten sposób (https://www.php.net/manual/en/configuration.changes.modes.php).
 
-Więcej informacji znajduje się na stronie: https://secure.php.net/manual/en/configuration.file.per-user.php
+Więcej informacji znajduje się na stronie: https://www.php.net/manual/en/configuration.file.per-user.php
 
 Przykładowy plik:
 
