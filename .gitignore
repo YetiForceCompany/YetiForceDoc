@@ -5,3 +5,5 @@
 node_modules/
 build/
 i18n — kopia/
+
+/.dev/
