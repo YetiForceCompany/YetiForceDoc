@@ -5,18 +5,6 @@
 	"Official documentation/guide of the YetiForce system": {
 		"message": "Oficjalna dokumentacja/przewodnik systemu YetiForce"
 	},
-	"Get Started": {
-		"message": "Rozpocznij"
-	},
-	"User guides": {
-		"message": "Dokumentacja użytkownika"
-	},
-	"Administrator guides": {
-		"message": "Dokumentacja administratora"
-	},
-	"Developer Guides": {
-		"message": "Dokumentacja programisty"
-	},
 	"theme.SearchPage.existingResultsTitle": {
 		"message": "Wyniki wyszukiwania dla \"{query}\"",
 		"description": "The search page title for non-empty query"
@@ -75,5 +63,149 @@
 	"theme.admonition.warning": {
 		"message": "ostrzeżenie",
 		"description": "The default label used for the Warning admonition (:::warning)"
+	},
+	"homepage.section.introduction.title": {
+		"message": "Wprowadzenie"
+	},
+	"homepage.section.introduction.description": {
+		"message": "Wymagania, pobieranie, instalacja i wszystko, czego potrzebujesz, aby zacząć pracę z YetiForce."
+	},
+	"homepage.link.requirements": {
+		"message": "Wymagania systemowe"
+	},
+	"homepage.link.installation": {
+		"message": "Instalacja"
+	},
+	"homepage.link.security": {
+		"message": "Bezpieczeństwo"
+	},
+	"homepage.section.user.title": {
+		"message": "Dokumentacja użytkownika"
+	},
+	"homepage.section.user.description": {
+		"message": "Codzienna praca z systemem: interfejs, moduły, poczta i praktyczne poradniki."
+	},
+	"homepage.link.interfaceGuide": {
+		"message": "Przewodnik po interfejsie"
+	},
+	"homepage.link.mailbox": {
+		"message": "Poczta"
+	},
+	"homepage.link.userTutorials": {
+		"message": "Poradniki"
+	},
+	"homepage.section.administrator.title": {
+		"message": "Dokumentacja administratora"
+	},
+	"homepage.section.administrator.description": {
+		"message": "Konfiguracja, uprawnienia, automatyzacja, integracje i narzędzia systemowe."
+	},
+	"homepage.link.permissions": {
+		"message": "Uprawnienia"
+	},
+	"homepage.link.automation": {
+		"message": "Automatyzacja"
+	},
+	"homepage.link.integration": {
+		"message": "Integracje"
+	},
+	"homepage.section.developer.title": {
+		"message": "Dokumentacja programisty"
+	},
+	"homepage.section.developer.description": {
+		"message": "API, CLI, komponenty systemu, środowiska i optymalizacja wydajności."
+	},
+	"homepage.link.api": {
+		"message": "API"
+	},
+	"homepage.link.systemComponents": {
+		"message": "Komponenty systemu"
+	},
+	"homepage.link.environments": {
+		"message": "Środowisko"
+	},
+	"homepage.section.portal.title": {
+		"message": "Portal Klienta"
+	},
+	"homepage.section.portal.description": {
+		"message": "Dedykowane narzędzie do komunikacji z klientami i partnerami: zamówienia, zgłoszenia i integracja przez API."
+	},
+	"homepage.section.contributing.title": {
+		"message": "Społeczność"
+	},
+	"homepage.section.contributing.description": {
+		"message": "Rozwijaj kod, tłumaczenia i dokumentację, zgłaszaj problemy i dołącz do dyskusji."
+	},
+	"homepage.link.contributingCode": {
+		"message": "Współtworzenie kodu"
+	},
+	"homepage.link.languages": {
+		"message": "Tłumaczenia"
+	},
+	"homepage.quick.download": {
+		"message": "Pobierz"
+	},
+	"homepage.quick.requirements": {
+		"message": "Wymagania"
+	},
+	"homepage.quick.installation": {
+		"message": "Instalacja"
+	},
+	"homepage.quick.changelog": {
+		"message": "Dziennik zmian"
+	},
+	"homepage.quick.api": {
+		"message": "API"
+	},
+	"homepage.quick.cli": {
+		"message": "CLI"
+	},
+	"homepage.quick.marketplace": {
+		"message": "Marketplace"
+	},
+	"homepage.quick.faq": {
+		"message": "FAQ administratora"
+	},
+	"homepage.help.issues.title": {
+		"message": "Zgłoś problem"
+	},
+	"homepage.help.issues.description": {
+		"message": "Znalazłeś błąd? Zgłoś go w GitHub Issues."
+	},
+	"homepage.help.discussions.title": {
+		"message": "Dyskusje"
+	},
+	"homepage.help.discussions.description": {
+		"message": "Zadawaj pytania i dziel się doświadczeniem ze społecznością."
+	},
+	"homepage.help.github.description": {
+		"message": "Kod źródłowy, wydania i rozwój projektu."
+	},
+	"homepage.search.placeholder": {
+		"message": "Przeszukaj dokumentację…"
+	},
+	"homepage.search.button": {
+		"message": "Szukaj"
+	},
+	"homepage.hero.getStarted": {
+		"message": "Rozpocznij"
+	},
+	"homepage.hero.demo": {
+		"message": "Wypróbuj demo"
+	},
+	"homepage.card.more": {
+		"message": "Przejdź do sekcji"
+	},
+	"homepage.sections.title": {
+		"message": "Wybierz swoją ścieżkę"
+	},
+	"homepage.sections.lead": {
+		"message": "Dokumentacja dopasowana do Twojej roli w systemie."
+	},
+	"homepage.quick.title": {
+		"message": "Popularne tematy"
+	},
+	"homepage.help.title": {
+		"message": "Potrzebujesz pomocy?"
 	}
 }
