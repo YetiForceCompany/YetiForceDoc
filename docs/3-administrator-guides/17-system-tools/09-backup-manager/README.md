@@ -121,7 +121,7 @@ Pobraną kopię wykorzystaj do testowego odtworzenia systemu na osobnym środowi
 
 :::info
 
-Korzystasz z chmury YetiForce? Zasady wykonywania kopii, szyfrowania, retencji, wysyłki na własny NAS i odtwarzania lokalnego opisuje artykuł [Kopie zapasowe w chmurze YetiForce](/administrator-guides/system-tools/backup).
+Korzystasz z chmury YetiForce? Zasady wykonywania kopii, szyfrowania, retencji oraz wysyłki na własny NAS opisuje artykuł [Kopie zapasowe w chmurze YetiForce](/administrator-guides/system-tools/backup).
 
 :::
 

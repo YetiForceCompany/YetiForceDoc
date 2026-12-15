@@ -1,6 +1,6 @@
 ---
 title: Backups in the YetiForce cloud
-description: 'How YetiForce backups work in the cloud: contents, AES-256 encryption, retention, monitoring, sending backups to your NAS/SFTP, local restore and CSV/XLSX data export.'
+description: 'How YetiForce backups work in the cloud: contents, AES-256 encryption, retention, monitoring, sending backups to your NAS/SFTP.'
 keywords:
   - cloud backup
   - YetiForce cloud backup
@@ -9,17 +9,13 @@ keywords:
   - rsync
   - AES-256 encryption
   - backup retention
-  - system restore
-  - business continuity
-  - CSV XLSX export
   - YetiForce
 tags:
   - backup
   - System tools
-  - business continuity
 ---
 
-This article describes how **backups of a YetiForce instance in the YetiForce cloud** work, and how a customer can receive backups on their own infrastructure (NAS, SFTP server), restore the system locally and keep access to key data when the cloud is unavailable. Browsing and downloading backups from the application is described in [Backup Manager](/administrator-guides/system-tools/backup-manager).
+This article describes how **backups of a YetiForce instance in the YetiForce cloud** work, and how a customer can receive backups on their own infrastructure (NAS, SFTP server). Browsing and downloading backups from the application is described in [Backup Manager](/administrator-guides/system-tools/backup-manager).
 
 ## Key facts
 
@@ -28,7 +24,6 @@ This article describes how **backups of a YetiForce instance in the YetiForce cl
 - Archives use the **7z** format with **AES-256** encryption, including file names. The password is unique to each instance.
 - The result of every backup is **monitored** by the YetiForce team.
 - Backups can be **sent to your own NAS or SFTP server** (rsync over SSH).
-- The system can be **restored locally**, without internet access and without YetiForce's help. The [YetiForce license](https://yetiforce.com/en/license.html) applies.
 
 ## What a backup contains
 
@@ -90,40 +85,6 @@ Storage is the largest archive, so it can be sent less often (for example once a
 
 To enable the transfer, contact your account manager or YetiForce support.
 
-## Business continuity
-
-### Can I restore YetiForce locally, without internet access?
-
-Yes. To restore you need:
-
-- a Linux server (Debian recommended) with a web server (nginx), the PHP version required by your YetiForce release, and MariaDB,
-- the 7-Zip tool (`7zz`),
-- the backup archives and their password.
-
-Restoring means decrypting and unpacking the application file and storage archives, importing the database and configuring the web server. The detailed procedure is described in [System migration or recovery](/developer-guides/environments/system-migration-or-recovery). Restoring does not require an internet connection. The terms of use are described in the [YetiForce license](https://yetiforce.com/en/license.html).
-
-### Can I read the data without running the application?
-
-Yes, to a limited extent. The database backup is a standard SQL dump. After decrypting it, you can import it into a standalone MariaDB instance and read the tables with companies, contact persons and service history. This requires technical knowledge, so for business users an automatic export to CSV/XLSX files is a better solution.
-
-### Can a daily export to CSV or XLSX be configured?
-
-Yes. The application can be extended with any automated export of selected data, for example companies, contact persons, contact details, and service history or tickets. CSV/XLSX files are created daily and can be delivered to the customer's NAS together with the backup. You open them in any spreadsheet program, without running YetiForce or a database and without an archive password.
-
-The export contains personal data, so store it in a location with access control. The scope of modules and fields is agreed with the customer. This is delivered as a custom extension.
-
-### How do I test the restore procedure?
-
-Once or twice a year, restore the system on a separate test server using the latest backup. Check logging in, access to attachments and completeness of the data. The test confirms that the backup, the password and the procedure work before they are needed in an emergency.
-
-### What do we recommend?
-
-1. A daily encrypted full backup sent to your own NAS (rsync over SSH).
-2. A daily export of key customer data to CSV/XLSX for immediate read-only access.
-3. A documented restore procedure, tested regularly on a separate server.
-
-This combination gives you quick access to the most important data and the ability to fully restore the system independently of the YetiForce cloud.
-
 ## FAQ
 
 ### Which protocol do you recommend for sending backups to a NAS?
@@ -141,7 +102,3 @@ By default, 3 database backups, 3 application file backups and 2 storage backups
 ### How will I know that a backup or transfer failed?
 
 We monitor backups and transfers continuously, fix errors and restart the transfer manually when needed. We inform customers about critical problems. You can also see the dates of the latest files in the [Backup Manager](/administrator-guides/system-tools/backup-manager) and on your own NAS.
-
-### Can I run YetiForce on my own server without YetiForce's help?
-
-Yes. You need a Linux server with a web stack, a backup and the archive password. See [System migration or recovery](/developer-guides/environments/system-migration-or-recovery) and the [license](https://yetiforce.com/en/license.html).

@@ -119,7 +119,7 @@ Use the downloaded backup for a test restore on a separate environment. The proc
 
 :::info
 
-Using the YetiForce cloud? How backups are made, encrypted and retained, how to send them to your own NAS and how to restore locally is described in [Backups in the YetiForce cloud](/administrator-guides/system-tools/backup).
+Using the YetiForce cloud? How backups are made, encrypted and retained, and how to send them to your own NAS is described in [Backups in the YetiForce cloud](/administrator-guides/system-tools/backup).
 
 :::
 

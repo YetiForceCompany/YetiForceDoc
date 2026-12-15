@@ -1,6 +1,6 @@
 ---
 title: Kopie zapasowe w chmurze YetiForce
-description: 'Jak YetiForce wykonuje kopie zapasowe w chmurze: zawartość, szyfrowanie AES-256, retencja, monitoring, wysyłka na NAS/SFTP klienta, odtwarzanie lokalne i eksport danych do CSV/XLSX.'
+description: 'Jak YetiForce wykonuje kopie zapasowe w chmurze: zawartość, szyfrowanie AES-256, retencja, monitoring, wysyłka na NAS/SFTP klienta.'
 keywords:
   - kopia zapasowa w chmurze
   - backup chmura YetiForce
@@ -9,17 +9,13 @@ keywords:
   - rsync
   - szyfrowanie AES-256
   - retencja kopii
-  - odtwarzanie systemu
-  - ciągłość działania
-  - eksport CSV XLSX
   - YetiForce
 tags:
   - kopia zapasowa
   - Narzędzia systemowe
-  - ciągłość działania
 ---
 
-Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmurze YetiForce** oraz jak klient może otrzymywać kopie na własną infrastrukturę (NAS, serwer SFTP), odtworzyć system lokalnie i zachować dostęp do kluczowych danych, gdy chmura jest niedostępna. Przeglądanie i pobieranie kopii z poziomu aplikacji opisuje artykuł [Manager backupów](/administrator-guides/system-tools/backup-manager).
+Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmurze YetiForce** oraz jak klient może otrzymywać kopie na własną infrastrukturę (NAS, serwer SFTP). Przeglądanie i pobieranie kopii z poziomu aplikacji opisuje artykuł [Manager backupów](/administrator-guides/system-tools/backup-manager).
 
 ## Najważniejsze informacje
 
@@ -28,7 +24,6 @@ Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmu
 - Archiwa są w formacie **7z**, szyfrowane **AES-256** wraz z nazwami plików. Hasło jest unikalne dla każdej instancji.
 - Wynik każdej kopii jest **monitorowany** przez zespół YetiForce.
 - Kopie można **wysyłać na własny NAS lub serwer SFTP** (rsync przez SSH).
-- System można **odtworzyć lokalnie**, bez internetu i bez udziału YetiForce. Obowiązuje [licencja YetiForce](https://yetiforce.com/en/license.html).
 
 ## Co zawiera kopia zapasowa
 
@@ -90,40 +85,6 @@ Storage jest największym archiwum, dlatego można wysyłać go rzadziej (np. ra
 
 Aby uruchomić wysyłkę, skontaktuj się z opiekunem lub wsparciem YetiForce.
 
-## Ciągłość działania
-
-### Czy mogę odtworzyć YetiForce lokalnie, bez internetu?
-
-Tak. Do odtworzenia potrzebujesz:
-
-- serwera Linux (zalecany Debian) z serwerem WWW (nginx), PHP w wersji wymaganej przez Twoje wydanie YetiForce oraz MariaDB,
-- narzędzia 7-Zip (`7zz`),
-- archiwów kopii zapasowej i hasła do nich.
-
-Odtworzenie polega na odszyfrowaniu i rozpakowaniu archiwów plików aplikacji i storage, zaimportowaniu bazy danych oraz skonfigurowaniu serwera WWW. Szczegółową procedurę opisuje artykuł [Migracja lub przywracanie systemu](/developer-guides/environments/system-migration-or-recovery). Odtworzenie nie wymaga połączenia z internetem. Warunki korzystania z oprogramowania opisuje [licencja YetiForce](https://yetiforce.com/en/license.html).
-
-### Czy mogę odczytać dane bez uruchamiania aplikacji?
-
-Tak, w ograniczonym zakresie. Kopia bazy danych jest standardowym zrzutem SQL. Po odszyfrowaniu możesz zaimportować go do samodzielnej bazy MariaDB i odczytać tabele z firmami, osobami kontaktowymi i historią obsługi. Wymaga to wiedzy technicznej, dlatego dla użytkowników biznesowych lepszym rozwiązaniem jest automatyczny eksport do plików CSV/XLSX.
-
-### Czy można skonfigurować codzienny eksport danych do CSV lub XLSX?
-
-Tak. Aplikację można rozszerzyć o dowolny, zautomatyzowany eksport wybranych danych, np. firm, osób kontaktowych, danych kontaktowych oraz historii obsługi lub zgłoszeń. Pliki CSV/XLSX są tworzone codziennie i mogą trafiać na NAS klienta razem z kopią zapasową. Otwierasz je w dowolnym arkuszu kalkulacyjnym, bez uruchamiania YetiForce, bazy danych i bez hasła do archiwum.
-
-Eksport zawiera dane osobowe, dlatego przechowuj go w miejscu z kontrolą dostępu. Zakres modułów i pól ustalamy wspólnie z klientem. Funkcja jest realizowana jako rozszerzenie na zamówienie.
-
-### Jak testować procedurę odtwarzania?
-
-Raz lub dwa razy w roku odtwórz system na osobnym serwerze testowym, korzystając z najnowszej kopii. Sprawdź logowanie, dostęp do załączników oraz kompletność danych. Test potwierdza, że kopia, hasło i procedura działają, zanim będą potrzebne w sytuacji awaryjnej.
-
-### Jakie rozwiązanie zalecamy?
-
-1. Codzienna, szyfrowana kopia pełna wysyłana na własny NAS (rsync przez SSH).
-2. Codzienny eksport kluczowych danych klientów do CSV/XLSX – natychmiastowy dostęp tylko do odczytu.
-3. Udokumentowana procedura odtwarzania, testowana cyklicznie na osobnym serwerze.
-
-Zestaw ten zapewnia szybki dostęp do najważniejszych danych oraz możliwość pełnego odtworzenia systemu niezależnie od chmury YetiForce.
-
 ## FAQ
 
 ### Jaki protokół zalecacie do przesyłania kopii na NAS?
@@ -141,7 +102,3 @@ Na serwerze domyślnie 3 kopie bazy danych, 3 kopie plików aplikacji i 2 kopie 
 ### Skąd będę wiedzieć, że kopia lub transfer się nie powiódł?
 
 Monitorujemy kopie i transfery na bieżąco, naprawiamy błędy i w razie potrzeby uruchamiamy wysyłkę ręcznie. O problemach krytycznych informujemy klienta. Daty najnowszych plików widzisz też w [Managerze backupów](/administrator-guides/system-tools/backup-manager) oraz na własnym NAS.
-
-### Czy YetiForce można uruchomić na własnym serwerze bez pomocy YetiForce?
-
-Tak. Wymagane są serwer Linux ze stosem WWW, kopia zapasowa i hasło do archiwów. Zobacz [Migracja lub przywracanie systemu](/developer-guides/environments/system-migration-or-recovery) i [licencję](https://yetiforce.com/en/license.html).
