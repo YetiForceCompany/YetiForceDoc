@@ -117,6 +117,12 @@ Use the downloaded backup for a test restore on a separate environment. The proc
 
 :::
 
+:::info
+
+Using the YetiForce cloud? How backups are made, encrypted and retained, how to send them to your own NAS and how to restore locally is described in [Backups in the YetiForce cloud](/administrator-guides/system-tools/backup).
+
+:::
+
 ## Security
 
 Backups contain all system data, including personal data and integration settings. Therefore:

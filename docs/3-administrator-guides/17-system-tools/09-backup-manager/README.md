@@ -119,6 +119,12 @@ Pobraną kopię wykorzystaj do testowego odtworzenia systemu na osobnym środowi
 
 :::
 
+:::info
+
+Korzystasz z chmury YetiForce? Zasady wykonywania kopii, szyfrowania, retencji, wysyłki na własny NAS i odtwarzania lokalnego opisuje artykuł [Kopie zapasowe w chmurze YetiForce](/administrator-guides/system-tools/backup).
+
+:::
+
 ## Bezpieczeństwo
 
 Kopie zapasowe zawierają komplet danych systemu, w tym dane osobowe i konfigurację integracji. Dlatego:
