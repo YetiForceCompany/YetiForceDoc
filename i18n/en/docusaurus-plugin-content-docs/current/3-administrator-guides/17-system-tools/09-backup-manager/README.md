@@ -33,7 +33,13 @@ Only users with administrator privileges can access the panel.
 
 ## How to enable Backup Manager
 
-By default, `BACKUP_PATH` is empty and the panel is disabled. In that case the panel shows the **Backup Manager is disabled** message asking you to set the path in the `BACKUP_PATH` variable.
+By default, `BACKUP_PATH` is empty and the panel is disabled.
+
+### "Backup Manager is disabled" message
+
+This message means the configuration is missing – `BACKUP_PATH` in `config/Components/Backup.php` is empty. To fix it, set the backup directory path as described in the steps below.
+
+![Backup Manager - disabled panel message when BACKUP_PATH is not configured](backup-manager-disabled.jpg)
 
 To enable the panel:
 

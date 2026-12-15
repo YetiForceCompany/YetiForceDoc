@@ -35,7 +35,13 @@ Dostęp do panelu mają wyłącznie użytkownicy z uprawnieniami administratora.
 
 ## Jak włączyć Manager backupów
 
-Domyślnie parametr `BACKUP_PATH` jest pusty i panel jest wyłączony. Po wejściu do panelu wyświetla się wtedy komunikat **Manager backupów jest wyłączony** z informacją, że należy ustawić ścieżkę w zmiennej `BACKUP_PATH`.
+Domyślnie parametr `BACKUP_PATH` jest pusty i panel jest wyłączony.
+
+### Komunikat „Manager backupów jest wyłączony”
+
+Komunikat oznacza brak konfiguracji – parametr `BACKUP_PATH` w pliku `config/Components/Backup.php` jest pusty. Aby go usunąć, skonfiguruj ścieżkę do katalogu kopii zgodnie z poniższymi krokami.
+
+![Manager backupów - komunikat o wyłączonym panelu przy braku konfiguracji BACKUP_PATH](backup-manager-disabled.jpg)
 
 Aby włączyć panel:
 
