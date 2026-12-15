@@ -5,18 +5,6 @@
 	"Official documentation/guide of the YetiForce system": {
 		"message": "Official documentation/guide of the YetiForce system"
 	},
-	"Get Started": {
-		"message": "Get Started"
-	},
-	"User guides": {
-		"message": "User guides"
-	},
-	"Administrator guides": {
-		"message": "Administrator guides"
-	},
-	"Developer Guides": {
-		"message": "Developer Guides"
-	},
 	"theme.SearchPage.existingResultsTitle": {
 		"message": "Search results for \"{query}\"",
 		"description": "The search page title for non-empty query"
@@ -75,5 +63,149 @@
 	"theme.admonition.warning": {
 		"message": "warning",
 		"description": "The default label used for the Warning admonition (:::warning)"
+	},
+	"homepage.section.introduction.title": {
+		"message": "Introduction"
+	},
+	"homepage.section.introduction.description": {
+		"message": "Requirements, download, installation and everything you need to start working with YetiForce."
+	},
+	"homepage.link.requirements": {
+		"message": "System requirements"
+	},
+	"homepage.link.installation": {
+		"message": "Installation"
+	},
+	"homepage.link.security": {
+		"message": "Security"
+	},
+	"homepage.section.user.title": {
+		"message": "User guides"
+	},
+	"homepage.section.user.description": {
+		"message": "Day-to-day work with the system: interface, modules, mailbox and practical tutorials."
+	},
+	"homepage.link.interfaceGuide": {
+		"message": "Interface guide"
+	},
+	"homepage.link.mailbox": {
+		"message": "Mailbox"
+	},
+	"homepage.link.userTutorials": {
+		"message": "Tutorials"
+	},
+	"homepage.section.administrator.title": {
+		"message": "Administrator guides"
+	},
+	"homepage.section.administrator.description": {
+		"message": "Configuration, permissions, automation, integrations and system tools."
+	},
+	"homepage.link.permissions": {
+		"message": "Permissions"
+	},
+	"homepage.link.automation": {
+		"message": "Automation"
+	},
+	"homepage.link.integration": {
+		"message": "Integrations"
+	},
+	"homepage.section.developer.title": {
+		"message": "Developer guides"
+	},
+	"homepage.section.developer.description": {
+		"message": "API, CLI, system components, environments and performance optimization."
+	},
+	"homepage.link.api": {
+		"message": "API"
+	},
+	"homepage.link.systemComponents": {
+		"message": "System components"
+	},
+	"homepage.link.environments": {
+		"message": "Environments"
+	},
+	"homepage.section.portal.title": {
+		"message": "Customer Portal"
+	},
+	"homepage.section.portal.description": {
+		"message": "A dedicated tool for communication with customers and partners: orders, tickets and API integration."
+	},
+	"homepage.section.contributing.title": {
+		"message": "Community"
+	},
+	"homepage.section.contributing.description": {
+		"message": "Contribute code, translations and documentation, report issues and join discussions."
+	},
+	"homepage.link.contributingCode": {
+		"message": "Contributing code"
+	},
+	"homepage.link.languages": {
+		"message": "Translations"
+	},
+	"homepage.quick.download": {
+		"message": "Download"
+	},
+	"homepage.quick.requirements": {
+		"message": "Requirements"
+	},
+	"homepage.quick.installation": {
+		"message": "Installation"
+	},
+	"homepage.quick.changelog": {
+		"message": "Changelog"
+	},
+	"homepage.quick.api": {
+		"message": "API"
+	},
+	"homepage.quick.cli": {
+		"message": "CLI"
+	},
+	"homepage.quick.marketplace": {
+		"message": "Marketplace"
+	},
+	"homepage.quick.faq": {
+		"message": "Administrator FAQ"
+	},
+	"homepage.help.issues.title": {
+		"message": "Report an issue"
+	},
+	"homepage.help.issues.description": {
+		"message": "Found a bug? Report it on GitHub Issues."
+	},
+	"homepage.help.discussions.title": {
+		"message": "Discussions"
+	},
+	"homepage.help.discussions.description": {
+		"message": "Ask questions and share experience with the community."
+	},
+	"homepage.help.github.description": {
+		"message": "Source code, releases and project development."
+	},
+	"homepage.search.placeholder": {
+		"message": "Search the documentation…"
+	},
+	"homepage.search.button": {
+		"message": "Search"
+	},
+	"homepage.hero.getStarted": {
+		"message": "Get Started"
+	},
+	"homepage.hero.demo": {
+		"message": "Try the demo"
+	},
+	"homepage.card.more": {
+		"message": "Explore section"
+	},
+	"homepage.sections.title": {
+		"message": "Choose your path"
+	},
+	"homepage.sections.lead": {
+		"message": "Documentation tailored to your role in the system."
+	},
+	"homepage.quick.title": {
+		"message": "Popular topics"
+	},
+	"homepage.help.title": {
+		"message": "Need help?"
 	}
 }
