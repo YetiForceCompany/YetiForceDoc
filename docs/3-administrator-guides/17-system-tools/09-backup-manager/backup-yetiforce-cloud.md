@@ -39,7 +39,7 @@ Data i godzina w nazwie pliku wskazują moment wykonania kopii. Pliki można prz
 
 Każde archiwum jest zaszyfrowane algorytmem **AES-256**, a szyfrowane są także nazwy plików wewnątrz archiwum. Bez hasła nie da się odczytać zawartości kopii.
 
-Hasło nie jest wysyłane automatycznie. Wydajemy je **na prośbę klienta, z autoryzowanego adresu e-mail**. Dzięki temu klient może otworzyć kopię samodzielnie, bez udziału YetiForce.
+Hasło nie jest wysyłane automatycznie. Wydajemy je **na prośbę klienta, z autoryzowanego adresu e-mail**.
 
 ## Retencja kopii
 
