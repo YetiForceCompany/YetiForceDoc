@@ -60,10 +60,10 @@ public static $EXT_TO_SHOW = ['7z', 'bz2', 'gz', 'rar', 'tar', 'tar.bz2', 'tar.g
 
 ### Parametry konfiguracyjne
 
-| Parametr      | Wartość domyślna                                                                                         | Opis                                                                                                                                   |
-| ------------- | -------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `BACKUP_PATH` | `''` (pusty)                                                                                             | Ścieżka bezwzględna do głównego katalogu z kopiami zapasowymi. Pusta wartość wyłącza panel.                                           |
-| `EXT_TO_SHOW` | `['7z', 'bz2', 'gz', 'rar', 'tar', 'tar.bz2', 'tar.gz', 'tar.lzma', 'tbz2', 'tgz', 'zip', 'zipx']` | Lista rozszerzeń plików wyświetlanych na liście i dostępnych do pobrania. |
+| Parametr      | Wartość domyślna                                                                                   | Opis                                                                                        |
+| ------------- | -------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| `BACKUP_PATH` | `''` (pusty)                                                                                       | Ścieżka bezwzględna do głównego katalogu z kopiami zapasowymi. Pusta wartość wyłącza panel. |
+| `EXT_TO_SHOW` | `['7z', 'bz2', 'gz', 'rar', 'tar', 'tar.bz2', 'tar.gz', 'tar.lzma', 'tbz2', 'tgz', 'zip', 'zipx']` | Lista rozszerzeń plików wyświetlanych na liście i dostępnych do pobrania.                   |
 
 :::warning
 
