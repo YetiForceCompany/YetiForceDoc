@@ -27,11 +27,11 @@ This article describes how **backups of a YetiForce instance in the YetiForce cl
 
 ## What a backup contains
 
-| Archive | Contents | Example name |
-| --- | --- | --- |
-| Database | Full SQL dump including routines, triggers and events | `database_2026-12-15_03-06.sql.7z` |
-| Application files | Application directory with configuration and customisations, without cache | `user_html_2026-12-15_03-06.7z` |
-| Storage | Attachments, documents and user files | `user_storage_2026-12-15_03-06.7z` |
+| Archive           | Contents                                                                   |
+| ----------------- | -------------------------------------------------------------------------- |
+| Database          | Full SQL dump including routines, triggers and events                      |
+| Application files | Application directory with configuration and customisations, without cache |
+| Storage           | Attachments, documents and user files                                      |
 
 The date and time in the file name show when the backup was made. You can browse and download the files in the [Backup Manager](/administrator-guides/system-tools/backup-manager) panel.
 
@@ -39,15 +39,15 @@ The date and time in the file name show when the backup was made. You can browse
 
 The size depends on the amount of data. In a typical production instance:
 
-- the database takes a few MB after compression,
-- application files take tens of MB,
-- **storage makes up the vast majority of the size** – from hundreds of MB to several GB or more.
+Hasło nie jest wysyłane automatycznie. Wydajemy je **na prośbę klienta, z autoryzowanego adresu e-mail**.
 
-When planning space on your own storage, consider the number of backups you keep. You can see the size of a backup for your instance in the Backup Manager panel.
+## Retencja kopii
 
-## Encryption and the backup password
+Na serwerze przechowywane są najnowsze kopie zapasowe:
 
-Every archive is encrypted with **AES-256**, and file names inside the archive are encrypted too. The contents cannot be read without the password.
+- baza danych: 3 kopie,
+- pliki aplikacji: 3 kopie,
+- storage: 2 kopie.
 
 The password is not sent automatically. We provide it **on the customer's request, from an authorised e-mail address**. This lets the customer open the backup independently, without YetiForce's help.
 
@@ -55,50 +55,34 @@ The password is not sent automatically. We provide it **on the customer's reques
 
 The backup script keeps a limited number of the latest archives on the server. By default these are **3 database backups, 3 application file backups and 2 storage backups**. Older archives are deleted **only after a new backup has completed successfully**. If a backup fails, rotation is skipped and the existing backups stay untouched.
 
-Regardless of the backups kept on the server, all backups are sent to **two independent data centers**. The number of backups and how long they are kept there depend on YetiForce's internal security policies.
+### Wymagania po stronie klienta
 
-## Backup monitoring
+1. NAS lub serwer z włączonym SSH/SFTP (lub rsync), dostępny z internetu albo przez VPN.
+2. Dedykowany użytkownik z dostępem tylko do jednego katalogu kopii.
+3. Zezwolenie w zaporze sieciowej dla adresu IP serwera YetiForce.
+4. Wystarczająca ilość wolnego miejsca na dysku.
 
 All YetiForce cloud services are monitored continuously. The result of every backup is recorded, and a missing or failed backup is detected by the monitoring system. When a problem occurs, the YetiForce team fixes the cause and, if needed, restarts the backup or the data transfer manually. Customers are informed about critical problems.
 
-## Sending backups to your own NAS or SFTP server
+### Sending backups to your own NAS or SFTP server
 
 Backups can be transferred automatically to the customer's infrastructure. The recommended solution is **rsync over SSH (SFTP)**: the transfer is encrypted, authentication uses a key, and the protocol is supported by practically every NAS (Synology, QNAP, TrueNAS and others).
 
-### Customer-side requirements
+- włącz **migawki (snapshoty)** na NAS,
+- albo skonfiguruj tryb **pobierania (pull)** – NAS sam pobiera pliki z serwera YetiForce, a serwer YetiForce nie ma uprawnień do zapisu ani usuwania danych po stronie klienta.
 
-1. A NAS or server with SSH/SFTP (or rsync) enabled, reachable from the internet or through a VPN.
-2. A dedicated user with access to a single backup directory.
-3. A firewall rule allowing the IP address of the YetiForce server.
-4. Enough free disk space.
+Aby uruchomić wysyłkę, skontaktuj się z opiekunem lub wsparciem YetiForce.
 
-YetiForce provides the customer with a public SSH key and the server IP address. No passwords are exchanged.
+## FAQ
 
 ### Additional protection
 
 To protect backups against ransomware and accidental deletion:
 
-- enable **snapshots** on the NAS,
-- or configure **pull** mode: the NAS downloads the files from the YetiForce server, and the YetiForce server has no permission to write or delete anything on the customer's side.
+### Czy kopie są szyfrowane?
 
 Storage is the largest archive, so it can be sent less often (for example once a week), while the database and application files are sent daily.
 
-To enable the transfer, contact your account manager or YetiForce support.
+### Jak długo przechowywane są kopie?
 
-## FAQ
-
-### Which protocol do you recommend for sending backups to a NAS?
-
-Rsync over SSH (SFTP) with key-based authentication. It is encrypted and supported by most NAS devices.
-
-### Are backups encrypted?
-
-Yes. All archives are encrypted with AES-256, including file names. We provide the password on the customer's request from an authorised e-mail address.
-
-### How long are backups kept?
-
-By default, 3 database backups, 3 application file backups and 2 storage backups on the server. For longer retention, send backups to your own storage.
-
-### How will I know that a backup or transfer failed?
-
-We monitor backups and transfers continuously, fix errors and restart the transfer manually when needed. We inform customers about critical problems. You can also see the dates of the latest files in the [Backup Manager](/administrator-guides/system-tools/backup-manager) and on your own NAS.
+Na serwerze domyślnie 3 kopie bazy danych, 3 kopie plików aplikacji i 2 kopie storage. Dłuższą retencję zapewnisz, wysyłając kopie na własny nośnik.
