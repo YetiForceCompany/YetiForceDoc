@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   build:
-    name: Build - node 22
+    name: Build - node LTS
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -22,10 +22,10 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Use Node.js 22.x
+      - name: Use Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '22.19.0'
+          node-version: '26'
           cache: 'yarn'
 
       - name: Install

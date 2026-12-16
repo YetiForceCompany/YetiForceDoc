@@ -1,0 +1,88 @@
+---
+title: Kopie zapasowe w chmurze YetiForce
+description: 'Jak YetiForce wykonuje kopie zapasowe w chmurze: zawartość, szyfrowanie AES-256, retencja, monitoring, wysyłka na NAS/SFTP klienta.'
+keywords:
+  - kopia zapasowa w chmurze
+  - backup chmura YetiForce
+  - backup na NAS
+  - SFTP
+  - rsync
+  - szyfrowanie AES-256
+  - retencja kopii
+  - YetiForce
+tags:
+  - kopia zapasowa
+  - Narzędzia systemowe
+---
+
+Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmurze YetiForce** oraz jak klient może otrzymywać kopie na własną infrastrukturę (NAS, serwer SFTP). Przeglądanie i pobieranie kopii z poziomu aplikacji opisuje artykuł [Manager backupów](/administrator-guides/system-tools/backup-manager).
+
+## Najważniejsze informacje
+
+- Kopia wykonywana jest **codziennie w nocy**, bez wpływu na pracę użytkowników.
+- Kopia składa się z trzech osobnych archiwów: **bazy danych**, **plików aplikacji** i **storage** (załączniki i dokumenty).
+- Archiwa są w formacie **7z**, szyfrowane **AES-256** wraz z nazwami plików. Hasło jest unikalne dla każdej instancji.
+- Wynik każdej kopii jest **monitorowany** przez zespół YetiForce.
+- Opcjonalnie kopie mogą być dodatkowo **automatycznie przesyłane do infrastruktury klienta**.
+
+## Co zawiera kopia zapasowa
+
+| Archiwum        | Zawartość                                                                         |
+| --------------- | --------------------------------------------------------------------------------- |
+| Baza danych     | Pełny zrzut SQL wraz z procedurami, wyzwalaczami i zdarzeniami                    |
+| Pliki aplikacji | Katalog aplikacji z konfiguracją i dostosowaniami, bez pamięci podręcznej (cache) |
+| Storage         | Załączniki, dokumenty i pliki użytkowników                                        |
+
+Data i godzina w nazwie pliku wskazują moment wykonania kopii. Pliki można przeglądać i pobierać w panelu [Manager backupów](/administrator-guides/system-tools/backup-manager).
+
+## Szyfrowanie i hasło do kopii
+
+Każde archiwum jest zaszyfrowane algorytmem **AES-256**, a szyfrowane są także nazwy plików wewnątrz archiwum. Bez hasła nie da się odczytać zawartości kopii.
+
+Hasło nie jest wysyłane automatycznie. Wydajemy je **na prośbę klienta, z autoryzowanego adresu e-mail**.
+
+## Retencja kopii
+
+Na serwerze przechowywane są najnowsze kopie zapasowe:
+
+- baza danych: 3 kopie,
+- pliki aplikacji: 3 kopie,
+- storage: 2 kopie.
+
+Dodatkowo kopie są replikowane do dwóch niezależnych centrów danych. Liczba i okres przechowywania kopii w tych lokalizacjach zależą od wewnętrznych polityk bezpieczeństwa YetiForce.
+
+## Wysyłka kopii na własny NAS lub serwer SFTP
+
+Kopie zapasowe można automatycznie przesyłać do infrastruktury klienta. Zalecanym rozwiązaniem jest **rsync przez SSH (SFTP)** – transfer jest szyfrowany, uwierzytelnianie odbywa się kluczem, a protokół obsługuje praktycznie każdy NAS (Synology, QNAP, TrueNAS i inne).
+
+### Wymagania po stronie klienta
+
+1. NAS lub serwer z włączonym SSH/SFTP (lub rsync), dostępny z internetu albo przez VPN.
+2. Dedykowany użytkownik z dostępem tylko do jednego katalogu kopii.
+3. Zezwolenie w zaporze sieciowej dla adresu IP serwera YetiForce.
+4. Wystarczająca ilość wolnego miejsca na dysku.
+
+YetiForce przekazuje klientowi klucz publiczny SSH oraz adres IP serwera. Hasła nie są wymieniane.
+
+### Dodatkowe zabezpieczenie
+
+Aby chronić kopie przed ransomware i przypadkowym usunięciem:
+
+- włącz **migawki (snapshoty)** na NAS,
+- albo skonfiguruj tryb **pobierania (pull)** – NAS sam pobiera pliki z serwera YetiForce, a serwer YetiForce nie ma uprawnień do zapisu ani usuwania danych po stronie klienta.
+
+Aby uruchomić wysyłkę, skontaktuj się z opiekunem lub wsparciem YetiForce.
+
+## FAQ
+
+### Jaki protokół zalecacie do przesyłania kopii na NAS?
+
+Rsync przez SSH (SFTP) z uwierzytelnianiem kluczem. Jest szyfrowany i obsługiwany przez większość urządzeń NAS.
+
+### Czy kopie są szyfrowane?
+
+Tak. Wszystkie archiwa są szyfrowane algorytmem AES-256, łącznie z nazwami plików. Hasło wydajemy na prośbę klienta z autoryzowanego adresu e-mail.
+
+### Jak długo przechowywane są kopie?
+
+Na serwerze domyślnie 3 kopie bazy danych, 3 kopie plików aplikacji i 2 kopie storage. Dłuższą retencję zapewnisz, wysyłając kopie na własny nośnik.
