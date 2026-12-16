@@ -35,16 +35,6 @@ Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmu
 
 Data i godzina w nazwie pliku wskazują moment wykonania kopii. Pliki można przeglądać i pobierać w panelu [Manager backupów](/administrator-guides/system-tools/backup-manager).
 
-## Jak duża jest kopia
-
-Rozmiar zależy od ilości danych. W typowej instancji produkcyjnej:
-
-- baza danych zajmuje kilka MB po kompresji,
-- pliki aplikacji to kilkadziesiąt MB,
-- **storage stanowi zdecydowaną większość rozmiaru** – od kilkuset MB do kilku GB i więcej.
-
-Przy planowaniu miejsca na własnym nośniku weź pod uwagę liczbę przechowywanych kopii. Rozmiar jednej kopii dla Twojej instancji poznasz w panelu Manager backupów.
-
 ## Szyfrowanie i hasło do kopii
 
 Każde archiwum jest zaszyfrowane algorytmem **AES-256**, a szyfrowane są także nazwy plików wewnątrz archiwum. Bez hasła nie da się odczytać zawartości kopii.
