@@ -27,11 +27,11 @@ Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmu
 
 ## Co zawiera kopia zapasowa
 
-| Archiwum | Zawartość | Przykładowa nazwa |
+| Archiwum | Zawartość |
 | --- | --- | --- |
-| Baza danych | Pełny zrzut SQL wraz z procedurami, wyzwalaczami i zdarzeniami | `baza_2026-12-15_03-06.sql.7z` |
-| Pliki aplikacji | Katalog aplikacji z konfiguracją i dostosowaniami, bez pamięci podręcznej (cache) | `uzytkownik_html_2026-12-15_03-06.7z` |
-| Storage | Załączniki, dokumenty i pliki użytkowników | `uzytkownik_storage_2026-12-15_03-06.7z` |
+| Baza danych | Pełny zrzut SQL wraz z procedurami, wyzwalaczami i zdarzeniami |
+| Pliki aplikacji | Katalog aplikacji z konfiguracją i dostosowaniami, bez pamięci podręcznej (cache) |
+| Storage | Załączniki, dokumenty i pliki użytkowników |
 
 Data i godzina w nazwie pliku wskazują moment wykonania kopii. Pliki można przeglądać i pobierać w panelu [Manager backupów](/administrator-guides/system-tools/backup-manager).
 
