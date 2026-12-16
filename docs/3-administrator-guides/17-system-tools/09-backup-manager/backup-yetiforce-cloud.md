@@ -43,9 +43,13 @@ Hasło nie jest wysyłane automatycznie. Wydajemy je **na prośbę klienta, z au
 
 ## Retencja kopii
 
-Skrypt kopii przechowuje na serwerze ograniczoną liczbę najnowszych archiwów. Domyślnie są to **3 kopie bazy danych, 3 kopie plików aplikacji i 2 kopie storage**. Starsze archiwa są usuwane **dopiero po poprawnym wykonaniu nowej kopii**. Gdy kopia zakończy się błędem, rotacja jest pomijana i istniejące kopie pozostają nienaruszone.
+Na serwerze przechowywane są najnowsze kopie zapasowe:
 
-Niezależnie od kopii przechowywanych na serwerze, wszystkie kopie są wysyłane do **dwóch niezależnych centrów danych**. Liczba i okres przechowywania kopii w tych lokalizacjach zależą od wewnętrznych polityk bezpieczeństwa YetiForce.
+- baza danych: 3 kopie,
+- pliki aplikacji: 3 kopie,
+- storage: 2 kopie.
+
+Dodatkowo kopie są replikowane do dwóch niezależnych centrów danych. Liczba i okres przechowywania kopii w tych lokalizacjach zależą od wewnętrznych polityk bezpieczeństwa YetiForce.
 
 ## Monitoring kopii zapasowych
 
