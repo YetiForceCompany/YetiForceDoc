@@ -86,7 +86,3 @@ Tak. Wszystkie archiwa są szyfrowane algorytmem AES-256, łącznie z nazwami pl
 ### Jak długo przechowywane są kopie?
 
 Na serwerze domyślnie 3 kopie bazy danych, 3 kopie plików aplikacji i 2 kopie storage. Dłuższą retencję zapewnisz, wysyłając kopie na własny nośnik.
-
-### Skąd będę wiedzieć, że kopia lub transfer się nie powiódł?
-
-Monitorujemy kopie i transfery na bieżąco, naprawiamy błędy i w razie potrzeby uruchamiamy wysyłkę ręcznie. O problemach krytycznych informujemy klienta. Daty najnowszych plików widzisz też w [Managerze backupów](/administrator-guides/system-tools/backup-manager) oraz na własnym NAS.
