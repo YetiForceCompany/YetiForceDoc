@@ -27,78 +27,62 @@ This article describes how **backups of a YetiForce instance in the YetiForce cl
 
 ## What a backup contains
 
-| Archive | Contents | Example name |
-| --- | --- | --- |
-| Database | Full SQL dump including routines, triggers and events | `database_2026-12-15_03-06.sql.7z` |
-| Application files | Application directory with configuration and customisations, without cache | `user_html_2026-12-15_03-06.7z` |
-| Storage | Attachments, documents and user files | `user_storage_2026-12-15_03-06.7z` |
+| Archive           | Contents                                                                   |
+| ----------------- | -------------------------------------------------------------------------- |
+| Database          | Full SQL dump including routines, triggers and events                      |
+| Application files | Application directory with configuration and customisations, without cache |
+| Storage           | Attachments, documents and user files                                      |
 
 The date and time in the file name show when the backup was made. You can browse and download the files in the [Backup Manager](/administrator-guides/system-tools/backup-manager) panel.
 
-## How large a backup is
+## Encryption and backup password
 
-The size depends on the amount of data. In a typical production instance:
+Each archive is encrypted using the **AES-256** algorithm, and the filenames within the archive are also encrypted. Without the password, it is impossible to read the contents of the backup.
 
-- the database takes a few MB after compression,
-- application files take tens of MB,
-- **storage makes up the vast majority of the size** – from hundreds of MB to several GB or more.
-
-When planning space on your own storage, consider the number of backups you keep. You can see the size of a backup for your instance in the Backup Manager panel.
-
-## Encryption and the backup password
-
-Every archive is encrypted with **AES-256**, and file names inside the archive are encrypted too. The contents cannot be read without the password.
-
-The password is not sent automatically. We provide it **on the customer's request, from an authorised e-mail address**. This lets the customer open the backup independently, without YetiForce's help.
+The password will not be sent automatically. We provide it **upon the client's request, sent from an authorized email address**.
 
 ## Backup retention
 
-The backup script keeps a limited number of the latest archives on the server. By default these are **3 database backups, 3 application file backups and 2 storage backups**. Older archives are deleted **only after a new backup has completed successfully**. If a backup fails, rotation is skipped and the existing backups stay untouched.
+The latest backups are stored on the server:
 
-Regardless of the backups kept on the server, all backups are sent to **two independent data centers**. The number of backups and how long they are kept there depend on YetiForce's internal security policies.
+- database: 3 copies,
+- application files: 3 copies,
+- storage: 2 copies.
 
-## Backup monitoring
+The password is not sent automatically. We provide it **on the customer's request, from an authorised e-mail address**. This lets the customer open the backup independently, without YetiForce's help.
 
-All YetiForce cloud services are monitored continuously. The result of every backup is recorded, and a missing or failed backup is detected by the monitoring system. When a problem occurs, the YetiForce team fixes the cause and, if needed, restarts the backup or the data transfer manually. Customers are informed about critical problems.
+## Send backups to your own NAS or SFTP server
 
-## Sending backups to your own NAS or SFTP server
+Backups can be automatically transferred to the client's infrastructure. The recommended solution is **rsync over SSH (SFTP)** – the transfer is encrypted, authentication is performed via a key, and the protocol is supported by virtually every NAS (Synology, QNAP, TrueNAS, and others).
 
-Backups can be transferred automatically to the customer's infrastructure. The recommended solution is **rsync over SSH (SFTP)**: the transfer is encrypted, authentication uses a key, and the protocol is supported by practically every NAS (Synology, QNAP, TrueNAS and others).
+### Client-side requirements
 
-### Customer-side requirements
+1. A NAS or a server with SSH/SFTP (or rsync) enabled, accessible from the internet or via a VPN.
+2. A dedicated user with access to only one backup directory.
+3. Allow the YetiForce server IP address in the firewall.
+4. Sufficient free disk space.
 
-1. A NAS or server with SSH/SFTP (or rsync) enabled, reachable from the internet or through a VPN.
-2. A dedicated user with access to a single backup directory.
-3. A firewall rule allowing the IP address of the YetiForce server.
-4. Enough free disk space.
+YetiForce provides the client with an SSH public key and the server's IP address. Passwords are not exchanged.
 
-YetiForce provides the customer with a public SSH key and the server IP address. No passwords are exchanged.
-
-### Additional protection
+### Sending backups to your own NAS or SFTP server
 
 To protect backups against ransomware and accidental deletion:
 
 - enable **snapshots** on the NAS,
-- or configure **pull** mode: the NAS downloads the files from the YetiForce server, and the YetiForce server has no permission to write or delete anything on the customer's side.
+- or configure the **pull** mode – the NAS itself retrieves files from the YetiForce server, while the YetiForce server has no permissions to write or delete data on the client side.
 
-Storage is the largest archive, so it can be sent less often (for example once a week), while the database and application files are sent daily.
-
-To enable the transfer, contact your account manager or YetiForce support.
+To enable this functionality, please contact your account manager or YetiForce support.
 
 ## FAQ
 
-### Which protocol do you recommend for sending backups to a NAS?
+### Which protocol do you recommend for transferring backups to a NAS?
 
 Rsync over SSH (SFTP) with key-based authentication. It is encrypted and supported by most NAS devices.
 
-### Are backups encrypted?
+### Are the copies encrypted?
 
-Yes. All archives are encrypted with AES-256, including file names. We provide the password on the customer's request from an authorised e-mail address.
+Yes. All archives are encrypted using the AES-256 algorithm, including the filenames. We provide the password upon the client's request, sent from an authorized email address.
 
-### How long are backups kept?
+### How long are the copies stored?
 
-By default, 3 database backups, 3 application file backups and 2 storage backups on the server. For longer retention, send backups to your own storage.
-
-### How will I know that a backup or transfer failed?
-
-We monitor backups and transfers continuously, fix errors and restart the transfer manually when needed. We inform customers about critical problems. You can also see the dates of the latest files in the [Backup Manager](/administrator-guides/system-tools/backup-manager) and on your own NAS.
+By default, the server holds 3 copies of the database, 3 copies of application files, and 2 copies of storage data. You can ensure longer-term retention by sending copies to your own storage.

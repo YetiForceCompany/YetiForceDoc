@@ -9,6 +9,8 @@ keywords:
   - EXT_TO_SHOW
   - System tools
   - YetiForce
+  - System tools
+  - YetiForce
 tags:
   - backup
   - System tools
@@ -58,9 +60,9 @@ public static $EXT_TO_SHOW = ['7z', 'bz2', 'gz', 'rar', 'tar', 'tar.bz2', 'tar.g
 
 ### Configuration parameters
 
-| Parameter     | Default value                                                                                            | Description                                                                                                                  |
-| ------------- | -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `BACKUP_PATH` | `''` (empty)                                                                                             | Absolute path to the main backup directory. An empty value disables the panel.                                              |
+| Parameter     | Default value                                                                                      | Description                                                                                                                 |
+| ------------- | -------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| `BACKUP_PATH` | `''` (empty)                                                                                       | Absolute path to the main backup directory. An empty value disables the panel.                                              |
 | `EXT_TO_SHOW` | `['7z', 'bz2', 'gz', 'rar', 'tar', 'tar.bz2', 'tar.gz', 'tar.lzma', 'tbz2', 'tgz', 'zip', 'zipx']` | File extensions shown on the list and available for download. Files with other extensions (e.g. `.sql`, `.log`) are hidden. |
 
 :::warning
