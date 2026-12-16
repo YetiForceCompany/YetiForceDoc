@@ -23,7 +23,7 @@ Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmu
 - Kopia składa się z trzech osobnych archiwów: **bazy danych**, **plików aplikacji** i **storage** (załączniki i dokumenty).
 - Archiwa są w formacie **7z**, szyfrowane **AES-256** wraz z nazwami plików. Hasło jest unikalne dla każdej instancji.
 - Wynik każdej kopii jest **monitorowany** przez zespół YetiForce.
-- Kopie można **automatycznie przesyłać do infrastruktury klienta** (rsync przez SSH).
+- Opcjonalnie kopie mogą być dodatkowo **automatycznie przesyłane do infrastruktury klienta**.
 
 ## Co zawiera kopia zapasowa
 
