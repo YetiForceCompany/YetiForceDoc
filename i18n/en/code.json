@@ -68,7 +68,7 @@
 		"message": "Introduction"
 	},
 	"homepage.section.introduction.description": {
-		"message": "Requirements, download, installation and everything you need to start working with YetiForce."
+		"message": "Requirements, downloading, installation, and everything else you need to get started with YetiForce."
 	},
 	"homepage.link.requirements": {
 		"message": "System requirements"
@@ -83,22 +83,22 @@
 		"message": "User guides"
 	},
 	"homepage.section.user.description": {
-		"message": "Day-to-day work with the system: interface, modules, mailbox and practical tutorials."
+		"message": "Daily work with the system: interface, modules, email, and practical guides."
 	},
 	"homepage.link.interfaceGuide": {
-		"message": "Interface guide"
+		"message": "Interface Guide / Features"
 	},
 	"homepage.link.mailbox": {
-		"message": "Mailbox"
+		"message": "Email"
 	},
 	"homepage.link.userTutorials": {
-		"message": "Tutorials"
+		"message": "Guides"
 	},
 	"homepage.section.administrator.title": {
 		"message": "Administrator guides"
 	},
 	"homepage.section.administrator.description": {
-		"message": "Configuration, permissions, automation, integrations and system tools."
+		"message": "Configuration, permissions, automation, integrations, and system tools."
 	},
 	"homepage.link.permissions": {
 		"message": "Permissions"
@@ -110,34 +110,34 @@
 		"message": "Integrations"
 	},
 	"homepage.section.developer.title": {
-		"message": "Developer guides"
+		"message": "Developer Guides"
 	},
 	"homepage.section.developer.description": {
-		"message": "API, CLI, system components, environments and performance optimization."
+		"message": "API, CLI, system components, environments, and performance optimization."
 	},
 	"homepage.link.api": {
 		"message": "API"
 	},
 	"homepage.link.systemComponents": {
-		"message": "System components"
+		"message": "System Components"
 	},
 	"homepage.link.environments": {
-		"message": "Environments"
+		"message": "Environment"
 	},
 	"homepage.section.portal.title": {
 		"message": "Customer Portal"
 	},
 	"homepage.section.portal.description": {
-		"message": "A dedicated tool for communication with customers and partners: orders, tickets and API integration."
+		"message": "A dedicated tool for communicating with clients and partners: orders, support requests, and API integration."
 	},
 	"homepage.section.contributing.title": {
-		"message": "Community"
+		"message": "Contributing / Community"
 	},
 	"homepage.section.contributing.description": {
-		"message": "Contribute code, translations and documentation, report issues and join discussions."
+		"message": "Develop code, translations, and documentation, report issues, and join the discussion."
 	},
 	"homepage.link.contributingCode": {
-		"message": "Contributing code"
+		"message": "Code contribution"
 	},
 	"homepage.link.languages": {
 		"message": "Translations"
@@ -170,19 +170,19 @@
 		"message": "Report an issue"
 	},
 	"homepage.help.issues.description": {
-		"message": "Found a bug? Report it on GitHub Issues."
+		"message": "Found a bug? Report it in GitHub Issues."
 	},
 	"homepage.help.discussions.title": {
 		"message": "Discussions"
 	},
 	"homepage.help.discussions.description": {
-		"message": "Ask questions and share experience with the community."
+		"message": "Ask questions and share your experience with the community."
 	},
 	"homepage.help.github.description": {
-		"message": "Source code, releases and project development."
+		"message": "Source code, releases, and project development."
 	},
 	"homepage.search.placeholder": {
-		"message": "Search the documentation…"
+		"message": "Search the documentation..."
 	},
 	"homepage.search.button": {
 		"message": "Search"
@@ -191,10 +191,10 @@
 		"message": "Get Started"
 	},
 	"homepage.hero.demo": {
-		"message": "Try the demo"
+		"message": "Try the Demo"
 	},
 	"homepage.card.more": {
-		"message": "Explore section"
+		"message": "Move to Section"
 	},
 	"homepage.sections.title": {
 		"message": "Choose your path"
@@ -203,7 +203,7 @@
 		"message": "Documentation tailored to your role in the system."
 	},
 	"homepage.quick.title": {
-		"message": "Popular topics"
+		"message": "Popular Topics"
 	},
 	"homepage.help.title": {
 		"message": "Need help?"
