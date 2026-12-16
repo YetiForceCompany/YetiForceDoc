@@ -70,7 +70,6 @@ Aby chronić kopie przed ransomware i przypadkowym usunięciem:
 - włącz **migawki (snapshoty)** na NAS,
 - albo skonfiguruj tryb **pobierania (pull)** – NAS sam pobiera pliki z serwera YetiForce, a serwer YetiForce nie ma uprawnień do zapisu ani usuwania danych po stronie klienta.
 
-Storage jest największym archiwum, dlatego można wysyłać go rzadziej (np. raz w tygodniu), a bazę danych i pliki aplikacji – codziennie.
 
 Aby uruchomić wysyłkę, skontaktuj się z opiekunem lub wsparciem YetiForce.
 
