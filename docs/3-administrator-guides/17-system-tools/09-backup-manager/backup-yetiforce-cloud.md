@@ -23,15 +23,15 @@ Ten artykuł opisuje, jak działają **kopie zapasowe instancji YetiForce w chmu
 - Kopia składa się z trzech osobnych archiwów: **bazy danych**, **plików aplikacji** i **storage** (załączniki i dokumenty).
 - Archiwa są w formacie **7z**, szyfrowane **AES-256** wraz z nazwami plików. Hasło jest unikalne dla każdej instancji.
 - Wynik każdej kopii jest **monitorowany** przez zespół YetiForce.
-- Kopie można **wysyłać na własny NAS lub serwer SFTP** (rsync przez SSH).
+- Kopie można **automatycznie przesyłać do infrastruktury klienta** (rsync przez SSH).
 
 ## Co zawiera kopia zapasowa
 
-| Archiwum | Zawartość |
-| --- | --- | --- |
-| Baza danych | Pełny zrzut SQL wraz z procedurami, wyzwalaczami i zdarzeniami |
+| Archiwum        | Zawartość                                                                         |
+| --------------- | --------------------------------------------------------------------------------- |
+| Baza danych     | Pełny zrzut SQL wraz z procedurami, wyzwalaczami i zdarzeniami                    |
 | Pliki aplikacji | Katalog aplikacji z konfiguracją i dostosowaniami, bez pamięci podręcznej (cache) |
-| Storage | Załączniki, dokumenty i pliki użytkowników |
+| Storage         | Załączniki, dokumenty i pliki użytkowników                                        |
 
 Data i godzina w nazwie pliku wskazują moment wykonania kopii. Pliki można przeglądać i pobierać w panelu [Manager backupów](/administrator-guides/system-tools/backup-manager).
 
@@ -50,6 +50,7 @@ Na serwerze przechowywane są najnowsze kopie zapasowe:
 - storage: 2 kopie.
 
 Dodatkowo kopie są replikowane do dwóch niezależnych centrów danych. Liczba i okres przechowywania kopii w tych lokalizacjach zależą od wewnętrznych polityk bezpieczeństwa YetiForce.
+
 ## Wysyłka kopii na własny NAS lub serwer SFTP
 
 Kopie zapasowe można automatycznie przesyłać do infrastruktury klienta. Zalecanym rozwiązaniem jest **rsync przez SSH (SFTP)** – transfer jest szyfrowany, uwierzytelnianie odbywa się kluczem, a protokół obsługuje praktycznie każdy NAS (Synology, QNAP, TrueNAS i inne).
@@ -69,7 +70,6 @@ Aby chronić kopie przed ransomware i przypadkowym usunięciem:
 
 - włącz **migawki (snapshoty)** na NAS,
 - albo skonfiguruj tryb **pobierania (pull)** – NAS sam pobiera pliki z serwera YetiForce, a serwer YetiForce nie ma uprawnień do zapisu ani usuwania danych po stronie klienta.
-
 
 Aby uruchomić wysyłkę, skontaktuj się z opiekunem lub wsparciem YetiForce.
 

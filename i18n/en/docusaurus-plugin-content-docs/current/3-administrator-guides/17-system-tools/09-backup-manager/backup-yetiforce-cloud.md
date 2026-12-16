@@ -23,7 +23,7 @@ This article describes how **backups of a YetiForce instance in the YetiForce cl
 - A backup consists of three separate archives: the **database**, the **application files** and **storage** (attachments and documents).
 - Archives use the **7z** format with **AES-256** encryption, including file names. The password is unique to each instance.
 - The result of every backup is **monitored** by the YetiForce team.
-- Backups can be **sent to your own NAS or SFTP server** (rsync over SSH).
+- Backups can be **transferred automatically to the customer's infrastructure**.
 
 ## What a backup contains
 
