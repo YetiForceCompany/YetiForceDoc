@@ -50,11 +50,6 @@ Na serwerze przechowywane są najnowsze kopie zapasowe:
 - storage: 2 kopie.
 
 Dodatkowo kopie są replikowane do dwóch niezależnych centrów danych. Liczba i okres przechowywania kopii w tych lokalizacjach zależą od wewnętrznych polityk bezpieczeństwa YetiForce.
-
-## Monitoring kopii zapasowych
-
-Wszystkie usługi chmury YetiForce są stale monitorowane. Wynik każdej kopii jest zapisywany, a brak kopii lub błąd wykrywa system monitoringu. W razie problemu zespół YetiForce usuwa przyczynę i, jeśli to potrzebne, uruchamia kopię lub wysyłkę danych ręcznie. Klienci są informowani o problemach krytycznych.
-
 ## Wysyłka kopii na własny NAS lub serwer SFTP
 
 Kopie zapasowe można automatycznie przesyłać do infrastruktury klienta. Zalecanym rozwiązaniem jest **rsync przez SSH (SFTP)** – transfer jest szyfrowany, uwierzytelnianie odbywa się kluczem, a protokół obsługuje praktycznie każdy NAS (Synology, QNAP, TrueNAS i inne).
